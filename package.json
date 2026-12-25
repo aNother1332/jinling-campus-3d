@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  },
+  "name": "jinling-campus-3d",
+  "version": "3.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs"
+  }
+}

@@ -1,0 +1,22 @@
+app.js 为 Three.js 场景与交互，template.html 为网页界面。data.json 来自 © OpenStreetMap 贡献者，按 ODbL 许可提供，详见 https://www.openstreetmap.org/copyright 。坐标以东经 118.78°、北纬 32.05° 为原点，向东、向南为正，单位米。数组第一项为边界，第二项为按编号排列的 [标签,坐标] 列表，修改时请保留编号。
+参考资料
+金陵中学校园一景 http://www.jlhs.net/ListColumn.jsp?menuID=189
+飞越金陵中学一镜到底 https://www.bilibili.com/video/BV19u4y1f7Wa/  00:20 至 00:36 南操场和体育馆，00:48 至 01:12 时钟塔及连廊，01:25 至 01:49 北操场与西北部，01:53 至 02:12 穹顶与食堂。
+金中2024招生宣传片 https://www.bilibili.com/video/BV1RJ4m1u7pQ/  片头校门、屋顶与树冠。
+金陵中学新街口校区抢饭第一视角 https://www.bilibili.com/video/BV1TQSZBqEd1/  00:16 长廊，00:36 至 00:42 食堂拱廊。
+点击体验在金中做操 https://www.bilibili.com/video/BV1KzmfYuE82/  操场地面视角。
+以上影像仅用于目视比对，程序未嵌入影像和音频。校区西侧部分建筑、体育馆、时钟塔、场地线、门窗、材质及植被按影像估算。跨年份记录可能与当前校园不一致，不适用于测绘。
+
+3.0 的 materials.json 含有来自 Poly Haven 的 CC0 图像资源。草地、铺装、砖墙及屋面纹理仅提供材质细节，并非校园实地扫描。环境光及反射采用通用庭院环境贴图。资源出处如下。
+https://polyhaven.com/a/grass_ground
+https://polyhaven.com/a/concrete_floor_worn_02
+https://polyhaven.com/a/brick_wall_001
+https://polyhaven.com/a/grey_roof_tiles
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/courtyard
+https://polyhaven.com/license
+
+3.1 校核说明
+主席台参考金陵中学官网 http://www.jlhs.net/DisplayInfo.jsp?pageID=16027&menuID=227 和 http://www.jlhs.net/DisplayInfo.jsp?pageID=16955&menuID=227 ，还原浅灰石材台基、白色弧形背墙、金属栏杆。活动背景板属于临时布置，未加到模型中。台阶与尺寸为估算。
+国旗杆参考 OpenStreetMap 节点 8016391163 和 https://www.bilibili.com/video/BV1KzmfYuE82/?t=32 。旗杆、旗面尺寸与悬垂方向为示意。
+汇智楼采用 https://www.bilibili.com/video/BV19u4y1f7Wa/?t=38 的正立面及 01:40–01:44 侧面与屋面影像。弧形部分按双跑室外楼梯建模。行知楼西端小穹顶位置据 01:27–01:38 连续画面与地图对应关系推断，未确认设备用途。细节、标高及进深均为视觉估算。
