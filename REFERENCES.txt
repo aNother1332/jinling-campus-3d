@@ -26,3 +26,7 @@ https://polyhaven.com/license
 校门和道路参考 https://www.bilibili.com/video/BV19u4y1f7Wa/?t=3 以及 https://www.bilibili.com/video/BV1RJ4m1u7pQ/?t=7 。人行道延伸宽度为估算，门牌文字为程序排版。
 科学馆屋面及窗带参考同一航拍 00:34 和 01:46。行健楼、汇贤楼及外廊参考 00:51 至 01:11 和校方校训广场照片 http://www.jlhs.net/DisplayInfo.jsp?pageID=9157&menuID=189 。建筑细部、树木位置及球场划线为示意。
 贴图转为 WebP，环境贴图缩小至 512 × 256。原始资源来源和许可同上。
+
+4.1 更新
+银杏坐标取自 https://www.openstreetmap.org/node/7972110718 ，树形、树干涂白与秋色参考 https://www.bilibili.com/video/BV1eYCyzrEP3/ 。树高约 18 米、冠幅、树池和落叶为视觉估算。
+北操场三列南北向球场、北侧半场及红绿分区参考 https://www.bilibili.com/video/BV19u4y1f7Wa/?t=85 的 01:23 至 01:30。场线、间距和篮架坐标按场地轮廓估算。

@@ -815,22 +815,32 @@ function court(x,z){
  }
 }
 court(-284.8,17.45);court(-389,14);owner=3;poly(d[3][1],.115,0xad5845,0,3)
-for(let j=0;j<2;j++){
- let a=batches[0].length
- court(0,0)
- let mat=new T.Matrix4().makeRotationY(-pi/2);mat.setPosition(-267,0,-77-j*18)
- for(let k=a;k<batches[0].length;k++)batches[0][k][0].premultiply(mat)
+// North playground. Local +z points down the full courts, away from the classrooms.
+function northCourts(){
+ const first=batches[0].length
+ const frame=new T.Matrix4().makeRotationY(.0165).setPosition(-250.5,0,-86.3)
+ for(const x of [-19,0,19]){
+  const z=8
+  court(x,z)
+  const centerMark=mesh(new T.CircleGeometry(1.85,48).rotateX(-pi/2),0xbd5742,.242,3)
+  centerMark.position.set(x,.242,z).applyMatrix4(frame)
+  box(x,.18,-15.6,15,.09,12,0x527e6b)
+  rect(x,-15.6,14,11)
+  box(x,.245,-18.1,4.8,.03,6,0xbd5742)
+  rect(x,-18.1,4.8,6,.29)
+  ring(x,-15.1,1.7,.13,white,.29,0,pi)
+  ring(x,-19.6,6.1,.15,white,.28,0,pi)
+  hoops(x,-7.6,-1)
+  for(const side of [-1,1]){
+   for(const arc of [-19.6,-4,20]){
+    box(x+side*6.1,.28,arc+(arc===20?.75:-.75),.15,.024,1.5,white)
+   }
+  }
  }
- for(let j=0;j<2;j++)for(let q=0;q<3;q++){
- let x=-242+j*16.6,z=-101+q*15.25,side=j?1:-1
- box(x,.19,z,15.6,.06,14.46,0x56806d);rect(x,z,15.31,14)
- box(x+side*4.55,.23,z,5.93,.06,4.78,0xb74f3f);rect(x+side*4.55,z,5.93,4.78,.29)
- ring(x+side*6.45,z,6.45,.14,white,.28,side>0?pi*.5:-pi*.5,side>0?1.5*pi:pi*.5)
- let start=batches[0].length
- hoops(0,0,1)
- const tr=new T.Matrix4().makeRotationY(side*pi/2);tr.setPosition(x-side*6.67,0,z)
- for(let i=start;i<batches[0].length;i++)batches[0][i][0].premultiply(tr)
- }
+ for(const x of [-9.5,9.5])box(x,.142,0,.17,.02,46,white)
+ for(let k=first;k<batches[0].length;k++)batches[0][k][0].premultiply(frame)
+}
+northCourts()
 owner=-1
 let trees=[]
 for(let j=0;j<6500;j++){
@@ -1125,6 +1135,48 @@ for(let [x,z,y,w,l] of [[-227,-6,19.52,52,11],[-257,-39,15.7,33,9],[-412,-40,18.
  }
  for(let i of [-1,1])branch([x-w*.41,y+.18,z+i*.94],[x+w*.41,y+.18,z+i*.94],.09,0x878e88)
 }
+// OSM 7972110718. Keep the crown shorter on the building side.
+function ginkgo(x,z){
+ const saved=seed
+ seed=797211
+ trunks.push({x,z,gap:clearance(x,z),h:18,narrow:false,w:1})
+ shade.push([x,z,7])
+ cylinder(x,.125,z,1.14,1.14,.18,0x938a78,32)
+ cylinder(x,.22,z,.98,.98,.025,0x524036,32)
+ cylinder(x,.75,z,.49,.61,1.32,0xd4d0be,24)
+ const stem=y=>[x-.035*(y-1.4),y,z+.12*Math.sin((y-1.4)*.64)]
+ for(let i=0;i<5;i++)branch(stem(1.4+3*i),stem(4.4+3*i),.5-.09*i,0x594332)
+ for(let i=0;i<24;i++){
+  const a=i*pi/12,r=.43+rand()*.055
+  branch([x+r*Math.cos(a),1.38,z+r*Math.sin(a)],[x-.1+r*.68*Math.cos(a),4.6,z+.11+r*.68*Math.sin(a)],.041,0x70543b)
+ }
+ for(let i=0;i<24;i++){
+  const a=i*2.4+rand()*.3,t=i/24,y=3.2+t*11.7
+  const reach=(4.9-3.7*t*t)*(.82+.25*rand())
+  const point=(angle,r,h)=>[stem(y)[0]+Math.cos(angle)*r*(Math.cos(angle)>0?.54:1.1),h,z+Math.sin(angle)*r]
+  const elbow=point(a,.49*reach,y+1.4)
+  branch(stem(y),elbow,.215-.143*t,0x604a37)
+  for(let j=-1;j<=1;j++){
+   const angle=a+j*.43,end=point(angle,reach*(j?.81:1),y+2+rand()*1.8)
+   branch(elbow,end,.092-.05*t,0x66513a)
+   const [u,v,w]=end
+   for(let k=0;k<8;k++){
+    const m=u+(rand()-.5)*1.68,n=v+(rand()-.45)*2.4,l=w+(rand()-.5)*2.2
+    if(k<3)branch(end,[m,n,l],.036,0x806137)
+    const col=new T.Color([0xe49724,0xf2ae27,0xffca36,0xe8ad22,0xffd853][Math.floor(rand()*5)])
+    const size=1.86+rand()*1.52
+    if(!lightDevice||k<5)spray(m,n,l,size,size*.91,col.multiplyScalar(.76+.43*t+.22*(n-v)))
+    else {rand();rand();rand()}
+   }
+  }
+ }
+ for(let i=0;i<155;i++){
+  const a=rand()*2*pi,r=.7+rand()**2*3.6
+  box(x+Math.cos(a)*r,r<1.15?.24:.185,z+Math.sin(a)*r,.097,.012,.074,i%3?0xd8a331:0xf1c046,a)
+ }
+ seed=saved
+}
+ginkgo(-262.4,-2.1)
 let cards=new T.InstancedMesh(new T.PlaneGeometry(1,1,2,2),leafmat,leaves.length)
 cards.geometry.attributes.position.setZ(4,.29)
 cards.geometry.computeVertexNormals()
