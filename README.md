@@ -2,7 +2,7 @@
 
 [打开沙盘](https://another1332.github.io/jinling-campus-3d/) · [下载独立网页](https://github.com/aNother1332/jinling-campus-3d/raw/refs/heads/main/docs/index.html)
 
-本项目为非官方校园模型。使用支持 WebGL 2 的浏览器即可体验，无需登录。手机横屏可以看到更多细节。
+本项目为非官方校园模型。4.0 采用透视相机，手机竖屏沿校园长边取景。使用支持 WebGL 2 的浏览器即可体验，无需登录。双击建筑可聚焦，再双击返回全景。
 
 ![校园全景](Campus.jpg)
 

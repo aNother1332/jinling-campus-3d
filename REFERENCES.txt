@@ -20,3 +20,9 @@ https://polyhaven.com/license
 主席台参考金陵中学官网 http://www.jlhs.net/DisplayInfo.jsp?pageID=16027&menuID=227 和 http://www.jlhs.net/DisplayInfo.jsp?pageID=16955&menuID=227 ，还原浅灰石材台基、白色弧形背墙、金属栏杆。活动背景板属于临时布置，未加到模型中。台阶与尺寸为估算。
 国旗杆参考 OpenStreetMap 节点 8016391163 和 https://www.bilibili.com/video/BV1KzmfYuE82/?t=32 。旗杆、旗面尺寸与悬垂方向为示意。
 汇智楼采用 https://www.bilibili.com/video/BV19u4y1f7Wa/?t=38 的正立面及 01:40–01:44 侧面与屋面影像。弧形部分按双跑室外楼梯建模。行知楼西端小穹顶位置据 01:27–01:38 连续画面与地图对应关系推断，未确认设备用途。细节、标高及进深均为视觉估算。
+
+4.0 更新
+透视取景根据校园边界、屏幕比例和朝向计算，手机竖屏沿校园长边取景。竖屏与桌面使用不同的树叶密度和渲染预算。
+校门和道路参考 https://www.bilibili.com/video/BV19u4y1f7Wa/?t=3 以及 https://www.bilibili.com/video/BV1RJ4m1u7pQ/?t=7 。人行道延伸宽度为估算，门牌文字为程序排版。
+科学馆屋面及窗带参考同一航拍 00:34 和 01:46。行健楼、汇贤楼及外廊参考 00:51 至 01:11 和校方校训广场照片 http://www.jlhs.net/DisplayInfo.jsp?pageID=9157&menuID=189 。建筑细部、树木位置及球场划线为示意。
+贴图转为 WebP，环境贴图缩小至 512 × 256。原始资源来源和许可同上。
